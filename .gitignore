@@ -1,0 +1,15 @@
+*
+!/.gitignore
+!/README.md
+!/monitor.py
+!/run.py
+!/collect-codex.py
+!/collect_antigravity.py
+!/collect_claude.py
+!/test_monitor.py
+!/test_claude.py
+!/test_antigravity.py
+!/index.html
+!/iniciar.sh
+!/Widget.cs
+!/widget.cmd
