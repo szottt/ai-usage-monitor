@@ -1,0 +1,39 @@
+# AI Usage Monitor
+
+[English](README.md) | Português do Brasil
+
+Painel local de saldo das cotas de Claude Code, Antigravity e Codex com widget opcional para Windows. Projeto independente. Cada pessoa usa as próprias contas.
+
+## Como funciona
+
+Passe o mouse na aba lateral para comparar o saldo das janelas de 5 horas e 7 dias. Clique em um cartão para abrir o painel completo. As capturas usam dados fictícios.
+
+<img src="docs/widget.png" alt="Widget do Windows com quatro cartões de cotas" width="400">
+
+No exemplo, o Codex tem 18% disponíveis na janela de 5 horas e 54% na semana. O painel mostra a fonte da leitura e a próxima renovação em horário de Brasília, quando disponível.
+
+![Painel local com cotas do Claude Code, Antigravity e Codex](docs/painel.png)
+
+## Como usar
+
+1. No Windows com Ubuntu no WSL, use Python 3.10 ou superior e Bash. Extraia o projeto em uma pasta local. Abra essa pasta no terminal Ubuntu.
+2. Instale e autentique apenas os serviços desejados nos seus aplicativos oficiais. O monitor procura Codex no PATH ou no aplicativo do Windows. Claude Code e Antigravity devem estar em ~/.local/bin/claude e ~/.local/bin/agy no Ubuntu.
+3. Rode `bash iniciar.sh` e mantenha o terminal aberto. Acesse http://localhost:8767 no Windows. Use Ctrl+C para parar.
+4. Opcionalmente, execute widget.cmd pelo Explorador do Windows na pasta extraída. O script usa o compilador do .NET Framework 4.x de 64 bits. Nas próximas vezes abra %LOCALAPPDATA%\AIUsageMonitor\MonitorWidget.exe com o servidor ativo.
+
+Passe o mouse na aba direita para abrir. Clique fora para recolher. Para fechar, use o menu do ícone perto do relógio. O widget consulta o painel a cada 15 segundos.
+
+## Fontes e limites
+
+- Codex consulta account/rateLimits/read a cada minuto. A cota exibida é do Codex.
+- Antigravity consulta agy usage --json a cada dez minutos.
+- Claude Code usa /usage em terminal temporário a cada dez minutos. A leitura depende do formato em inglês e do fuso America/Sao_Paulo. Mudanças na CLI podem interromper a coleta.
+- Abaixo ou igual a 20% o indicador fica amarelo e a 10% fica vermelho. Leituras com mais de 15 minutos ficam desatualizadas. Sem leitura não significa saldo integral.
+
+## Privacidade
+
+O servidor escuta em 127.0.0.1 sem autenticação. Outros processos locais podem consultar o painel. Não exponha a porta à rede. As CLIs consultam os respectivos provedores com as sessões locais. Nunca compartilhe credenciais ou arquivos de configuração. O histórico local em data/ contém saldos, horários e fontes. Para redistribuir use um arquivo do Git, nunca a pasta de trabalho com os dados.
+
+## Testes
+
+Execute `python3 -m unittest` no Ubuntu. Os testes usam dados fictícios e não exigem login.

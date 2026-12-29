@@ -1,37 +1,44 @@
 # AI Usage Monitor
 
-Painel local de saldo das cotas de Claude Code, Antigravity e Codex com widget opcional para Windows. Projeto independente. Cada pessoa usa as próprias contas.
+English | [Português do Brasil](README.pt-BR.md)
 
-## Como funciona
+Check your remaining Claude Code, Antigravity and Codex quotas in a local dashboard or an optional Windows widget. This independent project uses your own signed-in accounts. The interface is in Brazilian Portuguese.
 
-Passe o mouse na aba lateral para comparar o saldo das janelas de 5 horas e 7 dias. Clique em um cartão para abrir o painel completo. As capturas usam dados fictícios.
+## How it works
 
-<img src="docs/widget.png" alt="Widget do Windows com quatro cartões de cotas" width="400">
+Hover over the tab on the right edge of your desktop. The four cards show your remaining five-hour and weekly quotas. Antigravity has separate cards for Gemini and its Claude/GPT group. Click outside to collapse the widget or click a card to open the dashboard.
 
-No exemplo, o Codex tem 18% disponíveis na janela de 5 horas e 54% na semana. O painel mostra a fonte da leitura e a próxima renovação em horário de Brasília, quando disponível.
+<img src="docs/widget.png" alt="Windows widget with four cards showing remaining usage" width="400">
 
-![Painel local com cotas do Claude Code, Antigravity e Codex](docs/painel.png)
+The screenshots use sample data. In this example, Codex has 54% left for the week but just 18% for the five-hour window. The indicator turns yellow at 20% remaining and red at 10%. The dashboard shows the source, last update and reset time in Brasília time when available.
 
-## Como usar
+![Local dashboard showing Claude Code, Antigravity and Codex quotas](docs/painel.png)
 
-1. No Windows com Ubuntu no WSL, use Python 3.10 ou superior e Bash. Extraia o projeto em uma pasta local. Abra essa pasta no terminal Ubuntu.
-2. Instale e autentique apenas os serviços desejados nos seus aplicativos oficiais. O monitor procura Codex no PATH ou no aplicativo do Windows. Claude Code e Antigravity devem estar em ~/.local/bin/claude e ~/.local/bin/agy no Ubuntu.
-3. Rode `bash iniciar.sh` e mantenha o terminal aberto. Acesse http://localhost:8767 no Windows. Use Ctrl+C para parar.
-4. Opcionalmente, execute widget.cmd pelo Explorador do Windows na pasta extraída. O script usa o compilador do .NET Framework 4.x de 64 bits. Nas próximas vezes abra %LOCALAPPDATA%\AIUsageMonitor\MonitorWidget.exe com o servidor ativo.
+## Set up on Windows
 
-Passe o mouse na aba direita para abrir. Clique fora para recolher. Para fechar, use o menu do ícone perto do relógio. O widget consulta o painel a cada 15 segundos.
+1. Use Ubuntu on Windows Subsystem for Linux (WSL), Bash and Python 3.10 or newer. Download the repository via **Code → Download ZIP** and extract it locally.
+2. Install and sign in to the official tools you use. The monitor looks for `~/.local/bin/claude` and `~/.local/bin/agy` in Ubuntu. For Codex, it checks the Ubuntu PATH and then the Windows app.
+3. Open an Ubuntu terminal in the extracted folder containing `iniciar.sh` and run the command below.
 
-## Fontes e limites
+```bash
+bash iniciar.sh
+```
 
-- Codex consulta account/rateLimits/read a cada minuto. A cota exibida é do Codex.
-- Antigravity consulta agy usage --json a cada dez minutos.
-- Claude Code usa /usage em terminal temporário a cada dez minutos. A leitura depende do formato em inglês e do fuso America/Sao_Paulo. Mudanças na CLI podem interromper a coleta.
-- Abaixo ou igual a 20% o indicador fica amarelo e a 10% fica vermelho. Leituras com mais de 15 minutos ficam desatualizadas. Sem leitura não significa saldo integral.
+4. Keep the terminal open and visit [the local dashboard](http://localhost:8767) in Windows. Press Ctrl+C in Ubuntu to stop the server.
+5. Optionally run `widget.cmd` from File Explorer. This requires the 64-bit .NET Framework 4.x compiler. For later launches, start the server and open `%LOCALAPPDATA%\AIUsageMonitor\MonitorWidget.exe`. Choose **Sair do widget** in the system tray to exit the widget.
 
-## Privacidade
+## Refresh intervals and limitations
 
-O servidor escuta em 127.0.0.1 sem autenticação. Outros processos locais podem consultar o painel. Não exponha a porta à rede. As CLIs consultam os respectivos provedores com as sessões locais. Nunca compartilhe credenciais ou arquivos de configuração. O histórico local em data/ contém saldos, horários e fontes. Para redistribuir use um arquivo do Git, nunca a pasta de trabalho com os dados.
+- The widget reads the local dashboard every 15 seconds.
+- Codex checks `account/rateLimits/read` every minute by default. This covers Codex usage only.
+- Antigravity runs `agy usage --json` every ten minutes by default.
+- Claude Code runs `/usage` in a temporary terminal every ten minutes by default. Its parser expects English output and the America/Sao_Paulo time zone. CLI changes can interrupt collection.
+- A reading older than 15 minutes is marked **Desatualizado** (stale). A missing value means the quota is unknown.
 
-## Testes
+## Privacy
 
-Execute `python3 -m unittest` no Ubuntu. Os testes usam dados fictícios e não exigem login.
+The server listens on 127.0.0.1 without authentication. Other local processes can read the dashboard. Keep the port private. The CLIs contact their providers through your local sessions. Usage history in `data/` includes percentages, sources and timestamps. Share a clean Git archive and keep your local data, credentials and settings private.
+
+## Tests
+
+Run `python3 -m unittest` in Ubuntu. Tests use synthetic data and require no sign-in.
