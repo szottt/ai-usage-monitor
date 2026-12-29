@@ -2,6 +2,16 @@
 
 Painel local de saldo das cotas de Claude Code, Antigravity e Codex com widget opcional para Windows. Projeto independente. Cada pessoa usa as próprias contas.
 
+## Como funciona
+
+Passe o mouse na aba lateral para comparar o saldo das janelas de 5 horas e 7 dias. Clique em um cartão para abrir o painel completo. As capturas usam dados fictícios.
+
+<img src="docs/widget.png" alt="Widget do Windows com quatro cartões de cotas" width="400">
+
+No exemplo, o Codex tem 18% disponíveis na janela de 5 horas e 54% na semana. O painel mostra a fonte da leitura e a próxima renovação em horário de Brasília, quando disponível.
+
+![Painel local com cotas do Claude Code, Antigravity e Codex](docs/painel.png)
+
 ## Como usar
 
 1. No Windows com Ubuntu no WSL, use Python 3.10 ou superior e Bash. Extraia o projeto em uma pasta local. Abra essa pasta no terminal Ubuntu.
