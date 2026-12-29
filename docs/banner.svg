@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif">
+<title id="title">AI Usage Monitor</title>
+<desc id="desc">Your AI quotas, one glance away. Claude Code, Antigravity, Codex. SAMPLE DATA</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="0.5"><stop stop-color="#20242f"/><stop offset="1" stop-color="#101418"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b3c2dd" stroke-opacity=".09"/></pattern>
+  <radialGradient id="glow"><stop stop-color="#49f4b8" stop-opacity=".4"/><stop offset="1" stop-color="#49f4b8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="320" rx="25" fill="url(#bg)"/>
+<rect width="1200" height="320" rx="25" fill="url(#grid)"/>
+<g transform="translate(54 96)">
+  <rect width="128" height="128" rx="32" fill="#10151e" stroke="#495361" stroke-width="2"/>
+  <rect x="20" y="25" width="35" height="35" rx="9" fill="#ff996e"/>
+  <rect x="64" y="25" width="35" height="35" rx="9" fill="#75baff"/>
+  <rect x="20" y="68" width="35" height="35" rx="9" fill="#61deb0"/>
+  <rect x="64" y="68" width="35" height="35" rx="9" fill="#b89bff"/>
+  <ellipse cx="117" cy="64" rx="20" ry="57" fill="url(#glow)"/>
+  <path d="M117 43v42" stroke="#77ffd0" stroke-width="5" stroke-linecap="round"/>
+</g>
+<text x="220" y="127" fill="#f6f8ff" font-size="58" font-weight="700" letter-spacing="-2">AI Usage Monitor</text>
+<text x="222" y="178" fill="#d2dbe6" font-size="28">Your AI quotas, one glance away.</text>
+<text x="223" y="226" font-size="19" font-weight="600" fill="#ffab88">Claude Code<tspan dx="23" fill="#85c3ff">Antigravity</tspan><tspan dx="23" fill="#72e6bd">Codex</tspan></text>
+<g transform="translate(774 32)">
+  <rect width="378" height="256" rx="22" fill="#191f29" stroke="#394554"/>
+  <g font-size="14" font-weight="600" letter-spacing="1.3"><text x="26" y="35" fill="#87eac6">REMAINING</text><text x="351" y="35" text-anchor="end" fill="#b5c3d7">SAMPLE DATA</text></g>
+  <path d="M26 52H352" stroke="#354050"/>
+  <g transform="translate(26 84)">
+    <text fill="#e6ebf3" font-size="19">Claude Code</text><text x="326" fill="#fff" text-anchor="end" font-size="20" font-weight="700">72%</text>
+    <rect y="13" width="326" height="8" rx="4" fill="#364051"/><rect y="13" width="235" height="8" rx="4" fill="#ff996e"/>
+  </g>
+  <g transform="translate(26 144)">
+    <text fill="#e6ebf3" font-size="19">Antigravity</text><text x="326" fill="#fff" text-anchor="end" font-size="20" font-weight="700">84%</text>
+    <rect y="13" width="326" height="8" rx="4" fill="#364051"/><rect y="13" width="274" height="8" rx="4" fill="#75baff"/>
+  </g>
+  <g transform="translate(26 204)">
+    <text fill="#e6ebf3" font-size="19">Codex</text><text x="326" fill="#fff" text-anchor="end" font-size="20" font-weight="700">18%</text>
+    <rect y="13" width="326" height="8" rx="4" fill="#364051"/><rect y="13" width="59" height="8" rx="4" fill="#ffc563"/>
+  </g>
+</g>
+</svg>

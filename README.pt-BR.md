@@ -1,8 +1,17 @@
-# AI Usage Monitor
+<p align="center">
+  <img src="docs/banner.pt-BR.svg" width="100%" alt="AI Usage Monitor — Suas cotas de IA em um só olhar.">
+</p>
 
-[English](README.md) | Português do Brasil
+<p align="center"><a href="README.md">English</a> · <strong>Português do Brasil</strong></p>
 
-Painel local de saldo das cotas de Claude Code, Antigravity e Codex com widget opcional para Windows. Projeto independente. Cada pessoa usa as próprias contas.
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-1864AB?style=flat-square" alt="Windows">
+  <img src="https://img.shields.io/badge/WSL-334155?style=flat-square" alt="WSL">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-306998?style=flat-square" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/C%23-7044A3?style=flat-square" alt="C#">
+</p>
+
+<p align="center">Painel local de saldo das cotas de Claude Code, Antigravity e Codex com widget opcional para Windows. Projeto independente. Cada pessoa usa as próprias contas.</p>
 
 ## Como funciona
 

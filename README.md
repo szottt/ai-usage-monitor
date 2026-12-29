@@ -1,8 +1,17 @@
-# AI Usage Monitor
+<p align="center">
+  <img src="docs/banner.svg" width="100%" alt="AI Usage Monitor — Your AI quotas, one glance away.">
+</p>
 
-English | [Português do Brasil](README.pt-BR.md)
+<p align="center"><strong>English</strong> · <a href="README.pt-BR.md">Português do Brasil</a></p>
 
-Check your remaining Claude Code, Antigravity and Codex quotas in a local dashboard or an optional Windows widget. This independent project uses your own signed-in accounts. The interface is in Brazilian Portuguese.
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-1864AB?style=flat-square" alt="Windows">
+  <img src="https://img.shields.io/badge/WSL-334155?style=flat-square" alt="WSL">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-306998?style=flat-square" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/C%23-7044A3?style=flat-square" alt="C#">
+</p>
+
+<p align="center">Check your remaining Claude Code, Antigravity and Codex quotas in a local dashboard or an optional Windows widget. This independent project uses your own signed-in accounts. The interface is in Brazilian Portuguese.</p>
 
 ## How it works
 
