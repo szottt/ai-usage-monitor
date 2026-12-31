@@ -25,10 +25,14 @@ No exemplo, o Codex tem 18% disponíveis na janela de 5 horas e 54% na semana. O
 
 ## Como usar
 
-1. No Windows com Ubuntu no WSL, use Python 3.10 ou superior e Bash. Extraia o projeto em uma pasta local. Abra essa pasta no terminal Ubuntu.
+1. No Windows com Ubuntu no WSL, use Python 3.10 ou superior e Bash. Extraia o projeto em uma pasta local.
 2. Instale e autentique apenas os serviços desejados nos seus aplicativos oficiais. O monitor procura Codex no PATH ou no aplicativo do Windows. Claude Code e Antigravity devem estar em ~/.local/bin/claude e ~/.local/bin/agy no Ubuntu.
-3. Rode `bash iniciar.sh` e mantenha o terminal aberto. Acesse http://localhost:8767 no Windows. Use Ctrl+C para parar.
-4. Opcionalmente, execute widget.cmd pelo Explorador do Windows na pasta extraída. O script usa o compilador do .NET Framework 4.x de 64 bits. Nas próximas vezes abra %LOCALAPPDATA%\AIUsageMonitor\MonitorWidget.exe com o servidor ativo.
+3. Extraia o ZIP em uma pasta local gravável do Windows. Com o Ubuntu como distribuição padrão do WSL, abra `widget.cmd` pelo Explorador. A primeira execução usa o compilador do .NET Framework 4.x de 64 bits e cria `MonitorWidget.exe` nessa pasta. Mantenha os arquivos juntos.
+4. A cada reinicialização, abra `widget.cmd` ou crie um atalho para ele. O widget verifica o painel em http://127.0.0.1:8767, inicia o servidor em segundo plano se necessário e aguarda a resposta. Reabra o mesmo atalho se a conexão cair. Isso não configura início automático com o Windows.
+
+**Atualização** — Feche o widget anterior pela bandeja, extraia a versão nova em outra pasta e atualize o atalho. Se atualizou com Git, feche o widget e remova apenas o executável gerado na pasta do projeto para recompilar. Preserve a pasta `data/` se quiser manter o histórico.
+
+**Somente navegador ou diagnóstico** — No Ubuntu, execute `bash iniciar.sh` na pasta do projeto, mantenha o terminal aberto e acesse http://localhost:8767. Ctrl+C encerra esse servidor manual. Sair do widget não encerra o servidor em segundo plano. Se a conexão falhar, confira a distribuição padrão do WSL e a porta 8767.
 
 Passe o mouse na aba direita para abrir. Clique fora para recolher. Para fechar, use o menu do ícone perto do relógio. O widget consulta o painel a cada 15 segundos.
 

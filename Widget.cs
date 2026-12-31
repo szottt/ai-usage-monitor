@@ -159,7 +159,47 @@ class Deck:Form {
  }else Txt(g,"7 dias    "+pct,x+9,y+86,13,color);
  int by=y+(j==0?59:109);Box(g,x+11,by,122,4,"#38465D");Box(g,x+11,by,(int)Math.Round(1.22*v),4,color);
  }}}
- [STAThread] static void Main(string[] args){Application.EnableVisualStyles();bool first;using(var gate=new System.Threading.Mutex(true,"AIUsageHalo"+(args.Length>0&&args[0]=="test"?"Test":""),out first)){if(!first)return;var d=new Deck();if(args.Length>0&&args[0]=="pin"){d.fixedOpen=true;}else if(args.Length>0){d.Shown+=(s,e)=>{d.ChangeLayout();d.ChangeLayout();d.CheckDrawer();d.VerifyOutside();using(var image=new Bitmap(d.Width,d.Height)){d.DrawToBitmap(image,d.ClientRectangle);if(d.Region.IsVisible(d.Width-15,d.Height/2-31)||!d.Region.IsVisible(d.Width-8,d.Height/2))throw new Exception("shape");}d.Toggle();d.Close();if(!d.Visible||d.visibleWidth!=14||!d.TopMost)throw new Exception("tab");d.Toggle();var t=new Timer{Interval=2500};t.Tick+=(a,b)=>{using(var bmp=new Bitmap(d.Width,d.Height))d.DrawToBitmap(bmp,d.ClientRectangle);Environment.ExitCode=d.online&&d.data.providers.Sum(p=>p.windows.Length)==8?0:1;d.quitting=true;d.Close();};t.Start();};}Application.Run(d);}}
+ static bool DashboardReady(){
+   try {
+     var request=(HttpWebRequest)WebRequest.Create(url+"api/usage");
+     request.Proxy=null;
+     request.Timeout=1000;
+     request.ReadWriteTimeout=1000;
+     request.AllowAutoRedirect=false;
+     using(var response=request.GetResponse())
+     using(var reader=new System.IO.StreamReader(response.GetResponseStream())){
+       var state=new JavaScriptSerializer().Deserialize<Data>(reader.ReadToEnd());
+       return state!=null && state.providers!=null;
+     }
+   } catch(Exception) { return false; }
+ }
+
+ static bool EnsureDashboard(){
+   bool owner;
+   using(var gate=new System.Threading.Mutex(true,"AIUsageMonitorStartup",out owner)){
+     if(!owner)return false;
+     if(DashboardReady())return true;
+     var root=AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
+     try{
+       var start=new ProcessStartInfo(
+         System.IO.Path.Combine(Environment.SystemDirectory,"wsl.exe"),
+         "--cd \""+root+"\" --exec bash iniciar.sh");
+       start.UseShellExecute=false;
+       start.CreateNoWindow=true;
+       using(var server=Process.Start(start)){
+         var timer=Stopwatch.StartNew();
+         while(timer.ElapsedMilliseconds<30000){
+           if(DashboardReady())return true;
+           if(server.HasExited)break;
+           System.Threading.Thread.Sleep(400);
+         }
+       }
+     } catch(System.ComponentModel.Win32Exception) { }
+     MessageBox.Show("Check WSL and port 8767. Run bash iniciar.sh in Ubuntu to diagnose.\nVerifique o WSL e a porta 8767. Execute bash iniciar.sh no Ubuntu para diagnosticar.","AI Usage Monitor");
+     return false;
+   }
+ }
+ [STAThread] static void Main(string[] args){Application.EnableVisualStyles();if(args.Length==0&&!EnsureDashboard())return;bool first;using(var gate=new System.Threading.Mutex(true,"AIUsageHalo"+(args.Length>0&&args[0]=="test"?"Test":""),out first)){if(!first)return;var d=new Deck();if(args.Length>0&&args[0]=="pin"){d.fixedOpen=true;}else if(args.Length>0){d.Shown+=(s,e)=>{d.ChangeLayout();d.ChangeLayout();d.CheckDrawer();d.VerifyOutside();using(var image=new Bitmap(d.Width,d.Height)){d.DrawToBitmap(image,d.ClientRectangle);if(d.Region.IsVisible(d.Width-15,d.Height/2-31)||!d.Region.IsVisible(d.Width-8,d.Height/2))throw new Exception("shape");}d.Toggle();d.Close();if(!d.Visible||d.visibleWidth!=14||!d.TopMost)throw new Exception("tab");d.Toggle();var t=new Timer{Interval=2500};t.Tick+=(a,b)=>{using(var bmp=new Bitmap(d.Width,d.Height))d.DrawToBitmap(bmp,d.ClientRectangle);Environment.ExitCode=d.online&&d.data.providers.Sum(p=>p.windows.Length)==8?0:1;d.quitting=true;d.Close();};t.Start();};}Application.Run(d);}}
 }
 
 
