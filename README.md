@@ -27,14 +27,12 @@ The screenshots use sample data. In this example, Codex has 54% left for the wee
 
 1. Use Ubuntu on Windows Subsystem for Linux (WSL), Bash and Python 3.10 or newer. Download the repository via **Code → Download ZIP** and extract it locally.
 2. Install and sign in to the official tools you use. The monitor looks for `~/.local/bin/claude` and `~/.local/bin/agy` in Ubuntu. For Codex, it checks the Ubuntu PATH and then the Windows app.
-3. Open an Ubuntu terminal in the extracted folder containing `iniciar.sh` and run the command below.
+3. Extract the ZIP to a writable local Windows folder. With Ubuntu as your default WSL distribution, open `widget.cmd` in File Explorer. The first launch uses the 64-bit .NET Framework 4.x compiler to build `MonitorWidget.exe` in that folder. Keep the files together.
+4. After each reboot, open `widget.cmd` or a shortcut to it. The widget checks http://127.0.0.1:8767, starts the server in the background if needed and waits for a response. Reopen the shortcut if the connection drops. This does not enable Windows startup.
 
-```bash
-bash iniciar.sh
-```
+**Upgrading** — Exit the old widget from the system tray, extract the new version to a new folder and update your shortcut. If you updated via Git, close the widget and remove only the generated executable in the project folder to trigger a rebuild. Keep your `data/` folder to retain history.
 
-4. Keep the terminal open and visit [the local dashboard](http://localhost:8767) in Windows. Press Ctrl+C in Ubuntu to stop the server.
-5. Optionally run `widget.cmd` from File Explorer. This requires the 64-bit .NET Framework 4.x compiler. For later launches, start the server and open `%LOCALAPPDATA%\AIUsageMonitor\MonitorWidget.exe`. Choose **Sair do widget** in the system tray to exit the widget.
+**Browser only or troubleshooting** — Run `bash iniciar.sh` in the project folder in Ubuntu, keep the terminal open and visit http://localhost:8767. Ctrl+C stops this manually launched server. Choosing **Sair do widget** in the system tray closes the widget and leaves the background server running. If the connection fails, check your default WSL distribution and port 8767.
 
 ## Refresh intervals and limitations
 
